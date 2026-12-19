@@ -1,0 +1,9 @@
+---
+# Zielreihenfolge der Rollen (spätere Meilensteine):
+# system → packages → secrets → theme → desktop → server (nur mac_mini)
+- name: Set up the Macs
+  hosts: macs
+  gather_facts: true
+  roles:
+    - role: florianpick0.ansible_mac.packages
+      tags: [packages]

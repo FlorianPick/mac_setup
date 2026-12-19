@@ -1,0 +1,40 @@
+---
+packages_homebrew_taps:
+  - hashicorp/tap
+
+packages_homebrew_formulae:
+  - ansible
+  - ansible-lint
+  - chezmoi
+  - colima
+  - docker
+  - docker-compose
+  - gh
+  - hashicorp/tap/terraform
+  - mas
+  - node
+  - pre-commit
+  - shellcheck
+  - wakeonlan
+  - yamllint
+
+packages_homebrew_formulae_absent:
+  - dnsmasq
+
+packages_homebrew_casks:
+  - brave-browser
+  - claude-code
+  - font-jetbrains-mono-nerd-font
+  - ghostty
+  - obsidian
+  - telegram
+  - visual-studio-code
+
+# Nur Apps ohne passenden Cask (bzw. bewusst aus dem App Store)
+packages_mas_apps:
+  - {id: 1352778147, name: Bitwarden}
+
+# Telegram zieht vom App Store zum Cask um
+packages_mas_apps_absent:
+  - {id: 747648890, name: Telegram}
+  - {id: 1018301773, name: AdBlock Pro}

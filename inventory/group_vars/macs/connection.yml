@@ -1,0 +1,4 @@
+---
+# Jeder Mac richtet sich selbst ein.
+ansible_connection: local
+ansible_python_interpreter: "{{ ansible_playbook_python }}"
