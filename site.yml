@@ -4,6 +4,16 @@
 - name: Set up the Macs
   hosts: macs
   gather_facts: true
+  pre_tasks:
+    # Alle Hosts laufen lokal (ansible_connection: local). Ohne --limit liefe alles doppelt auf diesem Mac.
+    - name: Require --limit to a single Mac
+      ansible.builtin.assert:
+        that:
+          - ansible_limit is defined
+          - ansible_play_hosts_all | length == 1
+        fail_msg: "Bitte genau einen Mac angeben: ansible-playbook site.yml --limit <macbook_air|mac_mini> -K"
+      run_once: true
+      tags: [always]
   roles:
     - role: florianpick0.ansible_mac.packages
       tags: [packages]
