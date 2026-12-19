@@ -13,16 +13,20 @@ curl -fsSL https://raw.githubusercontent.com/FlorianPick/mac_setup/main/bootstra
 
 Das Skript erkennt am Modell (MacBook Air oder Mac mini), welcher Mac das ist, installiert Homebrew (mit den
 Xcode Command Line Tools) und Ansible, klont dieses Repo nach `~/projekte/mac_setup`, installiert die Collections
-und führt `site.yml` für diesen Mac aus. Es kann beliebig oft laufen.
+und führt `site.yml` für diesen Mac aus. Zum Schluss holt chezmoi die Dotfiles aus
+[my_dotfiles](https://github.com/FlorianPick/my_dotfiles) (`chezmoi init --apply`, bei späteren Läufen
+`chezmoi update`). Es kann beliebig oft laufen.
 
 Nur einen Teil ausführen, z. B. die Pakete:
 
 ```bash
-ansible-playbook site.yml --limit macbook_air -K --tags packages
+ansible-playbook site.yml --limit macbook_air --tags packages
 ```
 
 ## Manuelle Nacharbeiten
 
+- Bitwarden: SSH-Agent einschalten und die Schlüssel des Macs anlegen (siehe Rolle `ssh` der Collection).
+- Alfred: Powerpack-Lizenz aus Bitwarden unter Einstellungen → Powerpack eintragen.
 - Apple-ID im App Store anmelden (das Skript fragt danach; `mas` kann sich nicht selbst anmelden).
 - Später: Festplattenvollzugriff und Bedienungshilfen für Terminal und VS Code freigeben (lässt sich ohne MDM nicht automatisieren).
 

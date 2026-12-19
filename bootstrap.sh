@@ -35,6 +35,13 @@ main() {
   # 3. Playbook für dieses Modell
   echo "Tipp: Vorher im App Store anmelden, sonst fehlt Bitwarden (später: --tags packages_mas)."
   ansible-playbook site.yml --limit "$host" -K </dev/tty
+
+  # 4. Dotfiles mit chezmoi (kommt über packages); fragt nach, bevor es eigene Änderungen überschreibt
+  if [[ -d ~/.local/share/chezmoi ]]; then
+    chezmoi update </dev/tty
+  else
+    chezmoi init --apply FlorianPick/my_dotfiles </dev/tty
+  fi
 }
 
 main "$@"
