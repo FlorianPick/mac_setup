@@ -1,6 +1,6 @@
 ---
-# Zielreihenfolge der Rollen (spätere Meilensteine):
-# system → packages → secrets → theme → desktop → server (nur mac_mini)
+# Reihenfolge der Rollen (Florian 2026-12-19): erst Pakete, dann Einstellungen, dann SSH; später:
+# packages → system → ssh → desktop → server (nur mac_mini)
 - name: Set up the Macs
   hosts: macs
   gather_facts: true
@@ -15,9 +15,9 @@
       run_once: true
       tags: [always]
   roles:
-    - role: florianpick0.ansible_mac.system
-      tags: [system]
     - role: florianpick0.ansible_mac.packages
       tags: [packages]
+    - role: florianpick0.ansible_mac.system
+      tags: [system]
     - role: florianpick0.ansible_mac.ssh
       tags: [ssh]
