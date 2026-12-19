@@ -16,14 +16,16 @@ Das Skript installiert Homebrew (mit den Xcode Command Line Tools) und Ansible, 
 
 ## Dotfiles
 
-Wenn Pakete und Einstellungen fertig sind, holt chezmoi einmal die Dotfiles aus
-[my_dotfiles](https://github.com/FlorianPick/my_dotfiles):
+Die Dotfiles aus [my_dotfiles](https://github.com/FlorianPick/my_dotfiles) holt die Rolle `chezmoi` am Ende von
+`site.yml`: beim ersten Lauf `chezmoi init`, danach `chezmoi git pull` und `chezmoi apply`, wenn etwas abweicht.
+Nur die Dotfiles:
 
 ```bash
-chezmoi init --apply FlorianPick/my_dotfiles
+ansible-playbook site.yml --tags chezmoi
 ```
 
-Später reicht `chezmoi update`.
+Wurde eine Datei lokal geändert, bricht die Rolle ab und nennt sie. Dann von Hand `chezmoi diff` ansehen und
+`chezmoi apply` (Fassung aus dem Repo) oder `chezmoi add <datei>` (lokale Fassung ins Repo).
 
 ## Gerätetyp
 

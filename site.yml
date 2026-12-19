@@ -1,5 +1,6 @@
 ---
-# Reihenfolge: packages → system → ssh → browser; später server (nur desktop)
+# Reihenfolge: packages → system → ssh → browser → chezmoi (Dotfiles zuletzt, wenn alle Programme da sind);
+# später server (nur desktop)
 - name: Set up this Mac
   hosts: macs
   gather_facts: true
@@ -39,3 +40,5 @@
       tags: [ssh]
     - role: florianpick0.ansible_mac.browser
       tags: [browser]
+    - role: florianpick0.ansible_mac.chezmoi
+      tags: [chezmoi]
