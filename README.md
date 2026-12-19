@@ -12,9 +12,18 @@ curl -fsSL https://raw.githubusercontent.com/FlorianPick/mac_setup/main/bootstra
 ```
 
 Das Skript installiert Homebrew (mit den Xcode Command Line Tools) und Ansible, klont dieses Repo nach
-`~/projekte/mac_setup`, installiert die Collections und führt `site.yml` aus. Zum Schluss holt chezmoi die Dotfiles aus
-[my_dotfiles](https://github.com/FlorianPick/my_dotfiles) (`chezmoi init --apply`, bei späteren Läufen
-`chezmoi update`). Es kann beliebig oft laufen.
+`~/projekte/mac_setup`, installiert die Collections und führt `site.yml` aus. Es kann beliebig oft laufen.
+
+## Dotfiles
+
+Wenn Pakete und Einstellungen fertig sind, holt chezmoi einmal die Dotfiles aus
+[my_dotfiles](https://github.com/FlorianPick/my_dotfiles):
+
+```bash
+chezmoi init --apply FlorianPick/my_dotfiles
+```
+
+Später reicht `chezmoi update`.
 
 ## Gerätetyp
 

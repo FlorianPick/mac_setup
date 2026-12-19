@@ -22,13 +22,6 @@ main() {
   # 3. Playbook: erkennt selbst, ob dies ein laptop oder desktop ist
   echo "Tipp: Vorher im App Store anmelden, sonst fehlt Bitwarden."
   ansible-playbook site.yml -K </dev/tty
-
-  # 4. Dotfiles mit chezmoi (kommt über packages); fragt nach, bevor es eigene Änderungen überschreibt
-  if [[ -d ~/.local/share/chezmoi ]]; then
-    chezmoi update </dev/tty
-  else
-    chezmoi init --apply FlorianPick/my_dotfiles </dev/tty
-  fi
 }
 
 main "$@"
