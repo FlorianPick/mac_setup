@@ -1,0 +1,3 @@
+---
+# Brave als Standardbrowser (Name wie in der Liste von `defaultbrowser`). macOS fragt einmal per Dialog nach.
+desktop_default_browser: browser
