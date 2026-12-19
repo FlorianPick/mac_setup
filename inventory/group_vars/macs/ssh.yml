@@ -1,0 +1,8 @@
+---
+# Commit-Signatur: Adresse der Commits und alle Schlüssel, deren Signaturen gelten
+ssh_git_principal: 370838890+FlorianPick@users.noreply.github.com
+ssh_allowed_signers:
+  - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIAmrQze3geH6NIbar2xGIJBGSh3E0FL883N5hksaGx7 SSH github macbook_air"
+  - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINnn4rLX5CNZOBGusUfshQZOuBWTAnPfmOOhr9Lw1Q9g SSH github mac_mini"
+  # früherer Signaturschlüssel des Air (Datei ~/.ssh/id_ed25519_signing), für ältere Commits
+  - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH5nPM6TSWq0L20okjQxmrjXg4EuPXoSGOX3WTuaHuV8 git-signing alt (bis 2026-12-19)"

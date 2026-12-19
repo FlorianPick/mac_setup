@@ -7,3 +7,7 @@ packages_mas_apps_host: []
 
 # Systemeinstellungen: Firewall mit Tarnmodus nur auf dem Air (unterwegs in fremden Netzen)
 system_firewall_enabled: true
+
+# SSH: öffentliche Schlüssel dieses Macs (private nur im Bitwarden-Tresor)
+ssh_github_public_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIAmrQze3geH6NIbar2xGIJBGSh3E0FL883N5hksaGx7 SSH github macbook_air"
+ssh_server_public_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF9SehtFh2WMMeDkb5rX9yGpNkytm0Tfc1fCKVmvvS3k SSH server macbook_air"

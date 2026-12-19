@@ -19,3 +19,5 @@
       tags: [system]
     - role: florianpick0.ansible_mac.packages
       tags: [packages]
+    - role: florianpick0.ansible_mac.ssh
+      tags: [ssh]
