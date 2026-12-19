@@ -11,9 +11,9 @@ Stand: im Aufbau.
 curl -fsSL https://raw.githubusercontent.com/FlorianPick/mac_setup/main/bootstrap.sh | bash
 ```
 
-Das Skript installiert Homebrew (mit den Xcode Command Line Tools) und Ansible, klont dieses Repo nach
-`~/projekte/mac_setup`, installiert die Collections, fragt nach der App-Store-Anmeldung, führt `site.yml` für
-diesen Mac aus und wendet zum Schluss die Dotfiles mit chezmoi an. Es kann beliebig oft laufen.
+Das Skript erkennt am Modell (MacBook Air oder Mac mini), welcher Mac das ist, installiert Homebrew (mit den
+Xcode Command Line Tools) und Ansible, klont dieses Repo nach `~/projekte/mac_setup`, installiert die Collections
+und führt `site.yml` für diesen Mac aus. Es kann beliebig oft laufen.
 
 Nur einen Teil ausführen, z. B. die Pakete:
 
