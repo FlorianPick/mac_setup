@@ -1,19 +1,35 @@
 ---
-# Reihenfolge der Rollen (Florian 2026-12-19): erst Pakete, dann Einstellungen, dann SSH; später:
-# packages → system → ssh → desktop → server (nur mac_mini)
-- name: Set up the Macs
+# Reihenfolge: packages → system → ssh → browser; später server (nur desktop)
+- name: Set up this Mac
   hosts: macs
   gather_facts: true
   pre_tasks:
-    # Alle Hosts laufen lokal (ansible_connection: local). Ohne --limit liefe alles doppelt auf diesem Mac.
-    - name: Require --limit to a single Mac
-      ansible.builtin.assert:
-        that:
-          - ansible_limit is defined
-          - ansible_play_hosts_all | length == 1
-        fail_msg: "Bitte genau einen Mac angeben: ansible-playbook site.yml --limit <macbook_air|mac_mini> -K"
+    # Alle Macs laufen lokal (ansible_connection: local). Der Akku verrät den Gerätetyp,
+    # und nur der Mac aus dem Inventar, dessen Typ dazu passt, wird eingerichtet.
+    - name: Detect device type (laptop = built-in battery)
+      ansible.builtin.command: pmset -g batt
+      register: __battery
+      changed_when: false
+      check_mode: false
       run_once: true
       tags: [always]
+
+    - name: Check that exactly one Mac in the inventory has this type
+      ansible.builtin.assert:
+        that: groups[__this_type] | default([]) | length == 1
+        fail_msg: >-
+          Im Inventar muss genau ein Mac vom Typ {{ __this_type }} stehen:
+          {{ groups[__this_type] | default([]) }}
+        quiet: true
+      run_once: true
+      tags: [always]
+
+    - name: Skip the Mac that is not this one
+      ansible.builtin.meta: end_host
+      when: mac_type != __this_type
+      tags: [always]
+  vars:
+    __this_type: "{{ 'laptop' if 'InternalBattery' in __battery.stdout else 'desktop' }}"
   roles:
     - role: florianpick0.ansible_mac.packages
       tags: [packages]
@@ -21,5 +37,5 @@
       tags: [system]
     - role: florianpick0.ansible_mac.ssh
       tags: [ssh]
-    - role: florianpick0.ansible_mac.desktop
-      tags: [desktop]
+    - role: florianpick0.ansible_mac.browser
+      tags: [browser]

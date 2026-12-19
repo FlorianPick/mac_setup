@@ -11,16 +11,22 @@ Stand: im Aufbau.
 curl -fsSL https://raw.githubusercontent.com/FlorianPick/mac_setup/main/bootstrap.sh | bash
 ```
 
-Das Skript erkennt am Modell (MacBook Air oder Mac mini), welcher Mac das ist, installiert Homebrew (mit den
-Xcode Command Line Tools) und Ansible, klont dieses Repo nach `~/projekte/mac_setup`, installiert die Collections
-und führt `site.yml` für diesen Mac aus. Zum Schluss holt chezmoi die Dotfiles aus
+Das Skript installiert Homebrew (mit den Xcode Command Line Tools) und Ansible, klont dieses Repo nach
+`~/projekte/mac_setup`, installiert die Collections und führt `site.yml` aus. Zum Schluss holt chezmoi die Dotfiles aus
 [my_dotfiles](https://github.com/FlorianPick/my_dotfiles) (`chezmoi init --apply`, bei späteren Läufen
 `chezmoi update`). Es kann beliebig oft laufen.
+
+## Gerätetyp
+
+Jeder Mac im Inventar hat einen Typ: `laptop` (MacBook Air) oder `desktop` (Mac mini). `site.yml` erkennt am Akku,
+welcher Typ dieser Mac ist, und richtet nur den passenden Eintrag ein. Ein `--limit` braucht es deshalb nicht.
+Was nur für einen Typ gilt, steht in `inventory/group_vars/laptop/` bzw. `inventory/group_vars/desktop/`; in Tasks
+reicht `when: mac_type == 'laptop'`.
 
 Nur einen Teil ausführen, z. B. die Pakete:
 
 ```bash
-ansible-playbook site.yml --limit macbook_air --tags packages
+ansible-playbook site.yml --tags packages
 ```
 
 ## Manuelle Nacharbeiten

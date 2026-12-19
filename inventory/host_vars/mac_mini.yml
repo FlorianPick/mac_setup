@@ -1,10 +1,5 @@
 ---
-# Mac mini (später u. a. hermes-agent, Meilenstein 7): Ergänzungen zu group_vars/macs/packages.yml
-packages_homebrew_taps_host: []
-packages_homebrew_formulae_host: []
-packages_homebrew_casks_host: []
-packages_mas_apps_host: []
-
+# Mac mini (desktop, meist Server; später u. a. hermes-agent). Eigene Pakete: packages_homebrew_formulae_host usw.
 # SSH: öffentliche Schlüssel dieses Macs (private nur im Bitwarden-Tresor)
 ssh_github_public_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINnn4rLX5CNZOBGusUfshQZOuBWTAnPfmOOhr9Lw1Q9g SSH github mac_mini"
 ssh_server_public_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINZXv+U6CC/K0EZ9L0PdMCfsraaoF117aky/K8VINUAO SSH server mac_mini"

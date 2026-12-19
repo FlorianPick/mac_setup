@@ -1,0 +1,3 @@
+---
+# Firewall mit Tarnmodus (unterwegs in fremden Netzen)
+system_firewall_enabled: true
