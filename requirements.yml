@@ -4,4 +4,4 @@ collections:
     version: ">=13.0.0"
   - name: https://github.com/FlorianPick/ansible_mac.git
     type: git
-    version: v0.1.0
+    version: v0.2.0
