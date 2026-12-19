@@ -25,6 +25,7 @@ packages_homebrew_casks:
   - alfred
   - brave-browser
   - claude-code
+  - desktoppr
   - font-jetbrains-mono-nerd-font
   - ghostty
   - obsidian
