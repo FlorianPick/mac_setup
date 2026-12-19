@@ -4,3 +4,6 @@ packages_homebrew_taps_host: []
 packages_homebrew_formulae_host: []
 packages_homebrew_casks_host: []
 packages_mas_apps_host: []
+
+# Systemeinstellungen: Firewall mit Tarnmodus nur auf dem Air (unterwegs in fremden Netzen)
+system_firewall_enabled: true

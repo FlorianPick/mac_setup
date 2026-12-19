@@ -22,6 +22,7 @@ packages_homebrew_formulae_absent:
   - dnsmasq
 
 packages_homebrew_casks:
+  - alfred
   - brave-browser
   - claude-code
   - font-jetbrains-mono-nerd-font

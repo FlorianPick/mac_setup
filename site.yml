@@ -15,5 +15,7 @@
       run_once: true
       tags: [always]
   roles:
+    - role: florianpick0.ansible_mac.system
+      tags: [system]
     - role: florianpick0.ansible_mac.packages
       tags: [packages]
