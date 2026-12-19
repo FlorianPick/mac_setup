@@ -39,3 +39,6 @@ packages_mas_apps:
 packages_mas_apps_absent:
   - {id: 747648890, name: Telegram}
   - {id: 1018301773, name: AdBlock Pro}
+
+# Colima beim Anmelden starten (Docker für Dev Container)
+packages_colima_autostart: true
