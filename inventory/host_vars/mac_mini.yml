@@ -3,3 +3,9 @@
 # SSH: öffentliche Schlüssel dieses Macs (private nur im Bitwarden-Tresor)
 ssh_github_public_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINnn4rLX5CNZOBGusUfshQZOuBWTAnPfmOOhr9Lw1Q9g SSH github mac_mini"
 ssh_server_public_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINZXv+U6CC/K0EZ9L0PdMCfsraaoF117aky/K8VINUAO SSH server mac_mini"
+
+# Bitwarden per Homebrew (nicht App Store); Agent-Socket der .dmg-/Cask-Version laut Bitwarden-Hilfe.
+# Wenn auch das Air umgestellt ist: beides nach group_vars/macs.
+packages_homebrew_casks_host:
+  - bitwarden
+ssh_agent_socket: "/Users/fp/.bitwarden-ssh-agent.sock"

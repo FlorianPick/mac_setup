@@ -3,3 +3,8 @@
 # SSH: öffentliche Schlüssel dieses Macs (private nur im Bitwarden-Tresor)
 ssh_github_public_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIAmrQze3geH6NIbar2xGIJBGSh3E0FL883N5hksaGx7 SSH github macbook_air"
 ssh_server_public_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF9SehtFh2WMMeDkb5rX9yGpNkytm0Tfc1fCKVmvvS3k SSH server macbook_air"
+
+# Übergang: Bitwarden noch aus dem App Store (Agent-Socket = Standard der Rolle ssh).
+# Umstellen auf Homebrew wie beim mac_mini, sobald Florian sich neu anmelden kann (YubiKey).
+packages_mas_apps_host:
+  - {id: 1352778147, name: Bitwarden}

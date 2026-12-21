@@ -32,9 +32,9 @@ packages_homebrew_casks:
   - telegram
   - visual-studio-code
 
-# Nur Apps ohne passenden Cask (bzw. bewusst aus dem App Store)
-packages_mas_apps:
-  - {id: 1352778147, name: Bitwarden}
+# Nur Apps ohne passenden Cask (bzw. bewusst aus dem App Store). Bitwarden kommt per Cask (host_vars),
+# auf dem Air bis zur Umstellung noch aus dem App Store.
+packages_mas_apps: []
 
 # Telegram zieht vom App Store zum Cask um
 packages_mas_apps_absent:
