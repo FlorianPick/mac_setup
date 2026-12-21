@@ -24,6 +24,7 @@ packages_homebrew_formulae_absent:
 packages_homebrew_casks:
   - alfred
   - brave-browser
+  - claude
   - claude-code
   - font-jetbrains-mono-nerd-font
   - ghostty
