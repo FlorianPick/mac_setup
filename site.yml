@@ -1,6 +1,6 @@
 ---
 # Reihenfolge: packages → system → ssh → browser → chezmoi (Dotfiles zuletzt, wenn alle Programme da sind);
-# später server (nur desktop)
+# danach server (nur Gerätetyp desktop)
 - name: Set up this Mac
   hosts: macs
   gather_facts: true
@@ -42,3 +42,6 @@
       tags: [browser]
     - role: florianpick0.ansible_mac.chezmoi
       tags: [chezmoi]
+    - role: florianpick0.ansible_mac.server
+      tags: [server]
+      when: mac_type == 'desktop'

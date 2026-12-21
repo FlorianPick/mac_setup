@@ -1,0 +1,6 @@
+---
+# Anmelden per SSH dürfen die anderen Macs mit ihrem Schlüssel "SSH server <mac>" (host_vars);
+# Macs ohne Schlüssel werden übersprungen.
+server_ssh_authorized_keys: >-
+  {{ groups['macs'] | difference([inventory_hostname])
+     | map('extract', hostvars, 'ssh_server_public_key') | select | list }}

@@ -1,0 +1,5 @@
+---
+# Mac mini als Server: macOS-Updates werden nur geladen (Rolle server), FileVault ist ausgeschlossen
+# (verträgt keine automatische Anmeldung). Ohne diese Schalter warnt die Rolle system bei jedem Lauf.
+system_security_check_auto_updates: false
+system_security_check_filevault: false

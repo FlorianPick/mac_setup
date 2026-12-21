@@ -44,6 +44,9 @@ ansible-playbook site.yml --tags packages
 
 - Hintergrundbild: setzt die Rolle `system` für alle Spaces. Nur wenn sie warnt (unbekanntes Format nach einem
   macOS-Update): Systemeinstellungen → Hintergrundbild → „Polarlicht“ auswählen, „Auf allen Spaces anzeigen“ an.
+- Mac mini: automatische Anmeldung einschalten (Systemeinstellungen → Benutzer:innen & Gruppen → „Automatisch anmelden
+  als“ fp), damit er nach einem Stromausfall ohne Hilfe wieder läuft; die Rolle `server` prüft das nur. Läufe auf dem
+  mini in Ghostty mit `-K` (kein Fingerabdrucksensor).
 - Später: Festplattenvollzugriff und Bedienungshilfen für Terminal und VS Code freigeben (lässt sich ohne MDM nicht automatisieren).
 
 ## Lizenz
