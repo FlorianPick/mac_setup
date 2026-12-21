@@ -1,3 +1,5 @@
 ---
 # Dotfiles für chezmoi (Rolle chezmoi, zuletzt in site.yml)
 chezmoi_repo: FlorianPick/my_dotfiles
+# Einzige Arbeitskopie der Dotfiles, wie die anderen Repos unter ~/projekte (statt ~/.local/share/chezmoi)
+chezmoi_source: "~/projekte/my_dotfiles"
