@@ -42,10 +42,7 @@ ansible-playbook site.yml --tags packages
 
 ## Manuelle Nacharbeiten
 
-- Bitwarden: SSH-Agent einschalten und die Schlüssel des Macs anlegen (siehe Rolle `ssh` der Collection).
-- Alfred: Powerpack-Lizenz aus Bitwarden unter Einstellungen → Powerpack eintragen.
 - Hintergrundbild: Systemeinstellungen → Hintergrundbild → „Polarlicht“ auswählen und „Auf allen Spaces anzeigen“ einschalten.
-- Apple-ID im App Store anmelden (das Skript fragt danach; `mas` kann sich nicht selbst anmelden).
 - Später: Festplattenvollzugriff und Bedienungshilfen für Terminal und VS Code freigeben (lässt sich ohne MDM nicht automatisieren).
 
 ## Lizenz

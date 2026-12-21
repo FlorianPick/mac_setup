@@ -4,3 +4,4 @@ collections/
 .ansible/
 .vault_pass
 *.local.yml
+*.code-workspace
