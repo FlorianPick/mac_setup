@@ -42,7 +42,8 @@ ansible-playbook site.yml --tags packages
 
 ## Manuelle Nacharbeiten
 
-- Hintergrundbild: Systemeinstellungen → Hintergrundbild → „Polarlicht“ auswählen und „Auf allen Spaces anzeigen“ einschalten.
+- Hintergrundbild: setzt die Rolle `system` für alle Spaces. Nur wenn sie warnt (unbekanntes Format nach einem
+  macOS-Update): Systemeinstellungen → Hintergrundbild → „Polarlicht“ auswählen, „Auf allen Spaces anzeigen“ an.
 - Später: Festplattenvollzugriff und Bedienungshilfen für Terminal und VS Code freigeben (lässt sich ohne MDM nicht automatisieren).
 
 ## Lizenz
